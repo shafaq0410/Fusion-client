@@ -8,29 +8,10 @@ import {
 } from "@mantine/core";
 import {
   House as HomeIcon,
-  Books as AcademicsIcon,
-  CalendarBlank as CurriculumIcon,
-  ForkKnife as MessIcon,
-  Bed as GuestIcon,
-  Hospital as HealthIcon,
-  FileText as FileTrackingIcon,
-  GraduationCap as ScholarshipIcon,
-  Mailbox as ComplaintIcon,
-  LetterCircleP as PlacementIcon,
-  SquaresFour as DepartmentIcon,
-  Flask as ResearchIcon,
-  Storefront as StoreIcon,
-  UsersThree as HumanResourceIcon,
-  Exam as ExamIcon,
-  Barbell as GymkhanaIcon,
-  Wrench as IWDIcon,
-  City as HostelIcon,
   Certificate as OtherAcademicIcon,
   Question as HelpIcon,
   User as ProfileIcon,
   Gear as SettingsIcon,
-  AmazonLogo as CourseManagementIcon,
-  Scroll as PatentIcon,
   CaretRight,
   CaretLeft,
 } from "@phosphor-icons/react";
@@ -77,135 +58,10 @@ function SidebarContent({ isCollapsed, toggleSidebar }) {
       url: "/dashboard",
     },
     {
-      label: "Academics",
-      id: "course_registration",
-      icon: <AcademicsIcon size={18} />,
-      url: "/academics",
-    },
-    {
-      label: "Program & Curriculum",
-      id: "program_and_curriculum",
-      icon: <CurriculumIcon size={18} />,
-      url:
-        role === "acadadmin" || role === "studentacadadmin"
-          ? "/programme_curriculum/acad_view_all_programme"
-          : role === "student"
-            ? "/programme_curriculum/view_all_programmes"
-            : "/programme_curriculum/faculty_view_all_programmes",
-    },
-    {
-      label: "Mess Management",
-      id: "mess_management",
-      icon: <MessIcon size={18} />,
-      url: "/mess",
-    },
-    {
-      label: "Visitor's Hostel",
-      id: "visitor_hostel",
-      icon: <GuestIcon size={18} />,
-      url: "/visitors_hostel",
-    },
-    {
-      label: "HealthCare Center",
-      id: "phc",
-      icon: <HealthIcon size={18} />,
-      url: "/healthcenter",
-    },
-    {
-      label: "File Tracking",
-      id: "fts",
-      icon: <FileTrackingIcon size={18} />,
-      url: "/filetracking",
-    },
-    {
-      label: "Scholarship Portal",
-      id: "spacs",
-      icon: <ScholarshipIcon size={18} />,
-      url: "/scholarship",
-    },
-    {
-      label: "Complaint System",
-      id: "complaint_management",
-      icon: <ComplaintIcon size={18} />,
-      url: "/complaints",
-    },
-    {
-      label: "Placement Cell",
-      id: "placement_cell",
-      icon: <PlacementIcon size={18} />,
-      url: "/placement-cell",
-    },
-    {
-      label: "Department Portal",
-      id: "department",
-      icon: <DepartmentIcon size={18} />,
-      url: "/department",
-    },
-    {
-      label: "Research Projects",
-      id: "rspc",
-      icon: <ResearchIcon size={18} />,
-      url: "/research",
-    },
-    {
-      label: "Inventory",
-      id: "inventory_management",
-      icon: <ResearchIcon size={18} />,
-      url: "/inventory",
-    },
-    {
-      label: "Purchase and Store",
-      id: "purchase_and_store",
-      icon: <StoreIcon size={18} />,
-      url: "/purchase",
-    },
-    {
-      label: "Human Resource",
-      id: "hr",
-      icon: <HumanResourceIcon size={18} />,
-      url: "/hr",
-    },
-    {
-      label: "Examination",
-      id: "examinations",
-      icon: <ExamIcon size={18} />,
-      url: "/examination",
-    },
-    {
-      label: "Gymkhana",
-      id: "gymkhana",
-      icon: <GymkhanaIcon size={18} />,
-      url: "/GymKhana",
-    },
-    {
-      label: "Institute Work Departments",
-      id: "iwd",
-      icon: <IWDIcon size={18} />,
-      url: "/iwd",
-    },
-    {
-      label: "Hostel Management",
-      id: "hostel_management",
-      icon: <HostelIcon size={18} />,
-      url: "/hostel",
-    },
-    {
       label: "Other Academic Procedure",
       id: "other_academics",
       icon: <OtherAcademicIcon size={18} />,
       url: "/otherAcadProcedures",
-    },
-    {
-      label: "Course Management",
-      id: "course_management",
-      icon: <CourseManagementIcon size={18} />,
-      url: "/course-management",
-    },
-    {
-      label: "Patent Management",
-      id: "patent_management",
-      icon: <PatentIcon size={18} />,
-      url: "/patent/",
     },
   ];
 
@@ -231,7 +87,10 @@ function SidebarContent({ isCollapsed, toggleSidebar }) {
 
   useEffect(() => {
     const filterModules = Modules.filter(
-      (module) => accessibleModules[module.id] || module.id === "home",
+      (module) =>
+        accessibleModules[module.id] ||
+        module.id === "home" ||
+        deployedModules.includes(module.id),
     );
     setFilteredModules(filterModules);
   }, [accessibleModules]);

@@ -54,9 +54,9 @@ const ComplaintSystem = lazy(
 const Profile = lazy(
   () => import("./Modules/Dashboard/StudentProfile/profilePage"),
 );
-const LoginPage = lazy(() => import("./pages/login"));
 const ForgotPassword = lazy(() => import("./pages/forgotPassword"));
 const ResetPasswordConfirm = lazy(() => import("./pages/resetPasswordConfirm"));
+const LoginPage = lazy(() => import("./pages/login"));
 const AcademicPage = lazy(() => import("./Modules/Academic/index"));
 const ValidateAuth = lazy(() => import("./helper/validateauth"));
 const HR = lazy(() => import("./Modules/HR/index"));
@@ -127,13 +127,12 @@ export default function App() {
       <Notifications position="top-center" autoClose={2000} limit={1} />
 
       {![
-        "/accounts/login",
         "/reset-password",
         location.pathname.startsWith("/reset-password-confirm/")
           ? location.pathname
           : "",
       ].includes(location.pathname) && <ValidateAuth />}
-      {location.pathname !== "/accounts/login" && <InactivityHandler />}
+      <InactivityHandler />
 
       <Routes>
         <Route path="/" element={<Navigate to="/accounts/login" replace />} />
@@ -531,8 +530,19 @@ export default function App() {
         <Route path="/healthcenter/*" element={<HealthCenter />} />
         <Route path="/purchase/*" element={<PurchaseRoutes />} />
         <Route path="/patent/*" element={<PatentRoutes />} />
-        <Route path="/accounts/login" element={<LoginPage />} />
         <Route path="/reset-password" element={<ForgotPassword />} />
+        <Route
+          path="/accounts/login"
+          element={
+            <Suspense
+              fallback={
+                <div style={{ textAlign: "center" }}>Loading .... </div>
+              }
+            >
+              <LoginPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/reset-password-confirm/:uid/:token"
           element={
