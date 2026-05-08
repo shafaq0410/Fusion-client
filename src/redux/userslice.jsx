@@ -6,6 +6,7 @@ const userSlice = createSlice({
     name: "",
     username: "User",
     roll_no: "",
+    is_pg_student: false,
     roles: ["Guest-User"],
     role: "Guest-User",
     accessibleModules: {}, // Format---> {role: {module: true}}
@@ -21,6 +22,9 @@ const userSlice = createSlice({
     },
     setRollNo: (state, action) => {
       state.roll_no = action.payload;
+    },
+    setIsPgStudent: (state, action) => {
+      state.is_pg_student = Boolean(action.payload);
     },
     setRoles: (state, action) => {
       state.roles = action.payload;
@@ -51,6 +55,7 @@ export const {
   setUserName,
   setName,
   setRollNo,
+  setIsPgStudent,
   setRoles,
   setRole,
   setAccessibleModules,

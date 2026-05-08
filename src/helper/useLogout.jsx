@@ -21,28 +21,23 @@ const useLogout = () => {
           },
         },
       );
-      localStorage.removeItem("authToken");
-      navigate("/accounts/login");
-
-      // Show success notification
       showNotification({
         title: "Logged Out",
         message: "You have been logged out successfully.",
-        color: "green", // Customize color
+        color: "green",
         icon: <CheckCircle size={18} />,
       });
-
-      console.log("User logged out successfully");
     } catch (err) {
       console.error("Logout error:", err);
-
-      // Show error notification
       showNotification({
         title: "Logout Failed",
-        message: "There was an issue logging you out. Please try again.",
-        color: "red", // Customize color
+        message: "Session cleared locally. Redirecting to login page.",
+        color: "red",
         icon: <XCircle size={18} />,
       });
+    } finally {
+      localStorage.removeItem("authToken");
+      navigate("/accounts/login");
     }
   };
 

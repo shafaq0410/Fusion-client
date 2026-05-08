@@ -63,6 +63,14 @@ function LoginPage() {
           position: "top-center",
           withCloseButton: false,
         });
+      } else if (!err.response && err.request) {
+        notifications.show({
+          title: "Backend Unavailable",
+          message:
+            "Cannot reach server on 127.0.0.1:8000. Please start Django backend.",
+          color: "red",
+          position: "top-center",
+        });
       } else {
         notifications.show({
           title: "Error",

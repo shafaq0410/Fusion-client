@@ -6,10 +6,6 @@ import CustomBreadcrumbs from "../../../components/Breadcrumbs";
 import ModuleTabs from "../../../components/moduleTabs";
 import avatarImage from "../../../assets/avatar.png";
 import ProfileComponent from "./profileComponent";
-import SkillsTechComponent from "./skillsComponent";
-import AchievementsComponent from "./achievementsComponent";
-import WorkExperienceComponent from "./workExperienceComponent";
-import EducationCoursesComponent from "./educationCoursesComponent";
 import { getProfileDataRoute } from "../../../routes/dashboardRoutes";
 
 function InfoCard({ data, isEditable }) {
@@ -21,19 +17,20 @@ function InfoCard({ data, isEditable }) {
 
       <Card.Section pl="md" mt="sm">
         <Text fw={500} size="md">
-          {data.current[0].user.first_name}
+          {data.current?.[0]?.user?.first_name ||
+            data.current?.[0]?.user?.username ||
+            "N/A"}
         </Text>
         <Text fw={500} size="md" c="dimmed">
-          {data.current[0].user.username}
+          {data.current?.[0]?.user?.username || "N/A"}
         </Text>
       </Card.Section>
       <Card.Section pl="md" mt="sm">
         <Text fw={500} size="md">
-          {data.profile.department.name} - 20
-          {data.current[0].user.username.slice(0, 2)}
+          {data.profile?.department?.name || "N/A"}
         </Text>
         <Text fw={500} size="md">
-          Sem - {data.semester_no}
+          Sem - {data.semester_no || "N/A"}
         </Text>
       </Card.Section>
       <Text mt="xs" c="dimmed" size="sm">
@@ -61,7 +58,11 @@ function Profile({ connectionRoute }) {
   useEffect(() => {
     async function fetchProfile() {
       const token = localStorage.getItem("authToken");
-      if (!token) return console.error("No authentication token found!");
+      if (!token) {
+        setError("Please login to view profile.");
+        setLoading(false);
+        return;
+      }
       try {
         const response = await axios.get(apiURL, {
           headers: { Authorization: `Token ${token}` },
@@ -75,36 +76,14 @@ function Profile({ connectionRoute }) {
       }
     }
     fetchProfile();
-  }, [[apiURL]]);
+  }, [apiURL]);
 
   console.log(profileData);
 
-  // Conditionally define tabItems and tabToDisplay
-  const tabItems = connectionRoute
-    ? [{ title: "Profile" }] // Only show the Profile tab if connectionRoute is provided
-    : [
-        { title: "Profile" },
-        { title: "Skills & Technologies" },
-        { title: "Education & Courses" },
-        { title: "Work Experience" },
-        { title: "Achievements" },
-      ];
-
-  const tabToDisplay = connectionRoute
-    ? [<ProfileComponent data={profileData} isEditable={!connectionRoute} />] // Only display Profile if connectionRoute is provided
-    : [
-        <ProfileComponent data={profileData} isEditable={!connectionRoute} />,
-        <SkillsTechComponent data={profileData?.skills} />,
-        <EducationCoursesComponent
-          education={profileData?.education}
-          courses={profileData?.course}
-        />,
-        <WorkExperienceComponent
-          experience={profileData?.experience}
-          project={profileData?.project}
-        />,
-        <AchievementsComponent achievements={profileData?.achievement} />,
-      ];
+  const tabItems = [{ title: "Profile" }];
+  const tabToDisplay = [
+    <ProfileComponent data={profileData} isEditable={!connectionRoute} />,
+  ];
 
   if (loading) return <p>Loading profile...</p>;
   if (error) return <p>{error}</p>;

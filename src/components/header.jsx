@@ -89,16 +89,15 @@ function Header({ opened, toggleSidebar }) {
           },
         },
       );
-
+    } catch (err) {
+      console.error("Logout error:", err);
+    } finally {
       if (localStorage.getItem("pfNo") != null) {
         dispatch(setPfNo(null));
       }
       localStorage.removeItem("authToken");
       navigate("/accounts/login");
       // queryclient.invalidateQueries();
-      console.log("User logged out successfully");
-    } catch (err) {
-      console.error("Logout error:", err);
     }
   };
 
